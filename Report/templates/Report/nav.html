@@ -1,0 +1,14 @@
+{% load static %}
+<div class="top">
+  <i class="uil uil-bars sidebar-toggle"></i>
+
+  <div class="search-box">
+    <i class="uil uil-search"></i>
+    <input type="text" placeholder="Search here..." />
+  </div>
+
+  <!-- <img src="{% static 'Report/images/profile.jpg' %}" alt="" /> -->
+  <div class="user-info">
+    <span>{{ request.user.usernames }}</span>
+  </div>
+</div>

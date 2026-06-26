@@ -1,0 +1,30 @@
+{% extends 'Report/base.html' %}
+{% block content %}
+<div class="container mt-4" data-aos="fade-up">
+    <h2>Prescriptions</h2>
+    <a href="{% url 'prescriptions:prescription_add' %}" class="btn btn-primary mb-3">Add Prescription</a>
+    <table class="table table-bordered">
+        <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Prescription Date</th>
+            <th>Notes</th>
+            <th>Actions</th>
+        </tr>
+        {% for prescription in prescriptions %}
+        <tr>
+            <td>{{ prescription.patient }}</td>
+            <td>{{ prescription.doctor }}</td>
+            <td>{{ prescription.prescribed_date }}</td>
+            <td>{{ prescription.notes }}</td>
+            <td>
+                <a class="btn btn-warning btn-sm" href="{% url 'prescriptions:prescription_edit' prescription.id %}">Edit</a>
+                <a class="btn btn-danger btn-sm" href="{% url 'prescriptions:prescription_delete' prescription.id %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}<tr>
+            <td colspan="5">No Prescriptions</td>
+        </tr>{% endfor %}
+    </table>
+</div>
+{% endblock %}

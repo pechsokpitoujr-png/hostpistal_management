@@ -1,0 +1,42 @@
+<!doctype html>
+<!--=== Coding by CodingLab | www.codinglabweb.com === -->
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!----======== CSS ======== -->
+    <link rel="stylesheet" href="{% static 'Report/css/style.css' %}" />
+
+    <!----===== Iconscout CSS ===== -->
+    <link
+      rel="stylesheet"
+      href="https://unicons.iconscout.com/release/v4.0.0/css/line.css"
+    />
+
+    <title>Admin Dashboard Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"></head>
+  <body>
+    {% include "Report/sidebare.html" %}
+
+    <section class="dashboard">
+
+      {% include "Report/nav.html" %}
+
+      <div class="dash-content">
+        {% block content %} 
+        
+        {% endblock content %}
+    
+      </div>
+
+      {% block extra_js %}{% endblock extra_js %}
+    </section>
+
+    <script src="{% static 'Report/js/script.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>setTimeout(function(){document.querySelectorAll(".alert").forEach(function(a){bootstrap.Alert.getOrCreateInstance(a).close();});},3000);</script>
+</body>
+</html>

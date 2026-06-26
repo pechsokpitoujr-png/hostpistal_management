@@ -1,0 +1,32 @@
+{% extends 'Report/base.html' %}
+{% block content %}
+<div class="container mt-4" data-aos="fade-up">
+    <h2>Drugs</h2>
+    <a href="{% url 'drugs:drug_add' %}" class="btn btn-primary mb-3">Add Drug</a>
+    <table class="table table-bordered">
+        <tr>
+            <th>Manufacturer</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+        {% for drug in drugs %}
+        <tr>
+            <td>{{ drug.manufacturer }}</td>
+            <td>{{ drug.name }}</td>
+            <td>{{ drug.price }}</td>
+            <td>{{ drug.stock }}</td>
+            <td>{{ drug.description }}</td>
+            <td>
+                <a class="btn btn-warning btn-sm" href="{% url 'drugs:drug_edit' drug.id %}">Edit</a>
+                <a class="btn btn-danger btn-sm" href="{% url 'drugs:drug_delete' drug.id %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}<tr>
+            <td colspan="4">No Drugs</td>
+        </tr>{% endfor %}
+    </table>
+</div>
+{% endblock %}
